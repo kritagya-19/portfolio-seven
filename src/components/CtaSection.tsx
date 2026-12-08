@@ -7,12 +7,10 @@ import { motion, useReducedMotion } from 'motion/react';
 gsap.registerPlugin(ScrollTrigger);
 
 export interface CtaSectionProps {
-  name: string;
   email?: string;
 }
 
 export function CtaSection({
-  name,
   email = 'hello@kushalsahu.dev',
 }: CtaSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -160,12 +158,6 @@ export function CtaSection({
           </div>
         </div>
       </div>
-
-      {/* Minimal Matte Footer */}
-      <footer className="doom-footer">
-        <span className="doom-footer-brand">{name} &mdash; UI/UX &amp; Frontend</span>
-        <span className="doom-footer-copy">&copy; 2026</span>
-      </footer>
     </section>
   );
 }

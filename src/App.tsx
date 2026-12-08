@@ -4,6 +4,7 @@ import { AboutSection } from './components/AboutSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { CtaSection } from './components/CtaSection';
+import { FooterSection } from './components/FooterSection';
 
 // Update with your friend's first and last name
 const FRIEND_FIRST_NAME = 'Kushal';
@@ -99,7 +100,9 @@ export function App() {
 
       <ProjectsSection />
 
-      <CtaSection name={`${FRIEND_FIRST_NAME} ${FRIEND_LAST_NAME}`} />
+      <CtaSection />
+
+      <FooterSection name={`${FRIEND_FIRST_NAME} ${FRIEND_LAST_NAME}`} />
     </main>
   );
 }

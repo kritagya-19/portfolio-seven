@@ -24,7 +24,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'UI/UX & Design System',
     name: 'Latveria OS — Design System',
     image: '/project/japan.jpg',
-    url: 'https://latveria-os.dev',
+    url: 'https://www.instagram.com/boostandelevate_/',
   },
   {
     id: 'chrono-engine',
@@ -33,7 +33,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Interactive Motion',
     name: 'Chrono Interactive Showcase',
     image: '/project/pulse-studio.png',
-    url: 'https://chrono-motion.dev',
+    url: 'https://www.instagram.com/boostandelevate_/',
   },
   {
     id: 'vanguard-console',
@@ -42,7 +42,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Frontend Engineering',
     name: 'Vanguard Telemetry Console',
     image: '/project/download.jpg',
-    url: 'https://vanguard-ops.dev',
+    url: 'https://www.instagram.com/boostandelevate_/',
   },
   {
     id: 'aegis-storefront',
@@ -51,7 +51,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Headless Commerce',
     name: 'Aegis Headless Commerce',
     image: '/project/Screenshot 2026-12-08 141338.png',
-    url: 'https://aegis-commerce.dev',
+    url: 'https://www.instagram.com/boostandelevate_/',
   },
 ];
 

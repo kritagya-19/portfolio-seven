@@ -125,11 +125,28 @@ body {
   user-select: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
+  .hero-section {
+    height: 88svh;
+    min-height: 540px;
+    max-height: 780px;
+  }
+
+  .hero-backdrop {
+    height: 100%;
+  }
+
+  .hero-behind-name {
+    padding-inline: 1rem;
+    padding-top: clamp(3.25rem, 10vh, 5.5rem);
+  }
+
   .hero-behind-title {
     white-space: normal;
-    font-size: clamp(3.1rem, 16vw, 4.75rem);
-    line-height: 0.95;
+    font-size: clamp(3.4rem, 17vw, 6.2rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    transform: scale(1.04, 1.35);
   }
 }
 
@@ -1404,22 +1421,168 @@ body {
   will-change: transform;
 }
 
-.doom-footer {
+/* Premium Minimal Doomsday Footer */
+.doom-site-footer {
+  position: relative;
+  width: 100%;
+  background-color: #030504;
+  border-top: 1px solid rgba(29, 118, 28, 0.45);
+  padding-inline: clamp(2rem, 6.5vw, 7rem);
+  padding-block: clamp(2.75rem, 6vh, 4rem) clamp(1.75rem, 4vh, 2.5rem);
+}
+
+.doom-footer-shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4.5vh, 3rem);
+}
+
+.doom-footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .doom-footer-top {
+    grid-template-columns: 1.2fr 1fr auto;
+    align-items: center;
+  }
+}
+
+.doom-footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.doom-footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.doom-footer-crest {
+  width: 30px;
+  height: 35px;
+  flex-shrink: 0;
+}
+
+.doom-footer-name {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-footer-role {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+  margin-top: 0.2rem;
+}
+
+.doom-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--doom-silver-muted);
+}
+
+.doom-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+
+.doom-footer-link {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--doom-silver-muted);
+  transition: color 0.25s ease;
+}
+
+.doom-footer-link:hover,
+.doom-footer-link:focus-visible {
+  color: var(--doom-silver);
+  outline: none;
+}
+
+.doom-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.doom-footer-ext,
+.doom-footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  background-color: #080d09;
+  border: 1px solid rgba(88, 88, 85, 0.5);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--doom-silver);
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.doom-footer-ext:hover,
+.doom-footer-ext:focus-visible,
+.doom-footer-top-btn:hover,
+.doom-footer-top-btn:focus-visible {
+  background-color: var(--doom-cloak);
+  border-color: var(--doom-emerald-glow);
+  color: #ffffff;
+  outline: none;
+}
+
+.doom-footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  max-width: 78rem;
-  margin-inline: auto;
-  margin-top: clamp(4rem, 9vh, 6.5rem);
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(88, 88, 85, 0.35);
+  gap: 0.85rem 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(88, 88, 85, 0.28);
   font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--doom-silver-muted);
+  color: #6b736d;
+}
+
+.doom-footer-sig {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doom-footer-sig-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--doom-emerald-glow);
 }
 
 /* What I Do / Skills Section (Doom Theme + GSAP ScrollTrigger Parallax) */

@@ -376,9 +376,16 @@ export default function HeroCursorReveal({
       const visibleWidth = visibleHeight * aspect;
       const scaleX = visibleWidth / subjectWidth;
       const scaleY = visibleHeight / subjectHeight;
-      // Fit edge-to-edge with minimal 1.5% buffer so the top of the head is never cropped
-      responsiveScale = Math.max(scaleX, scaleY) * 1.015;
-      responsiveY = 0.0;
+
+      if (aspect < 1) {
+        // Portrait mobile: avoid over-zooming 16:9 subject and anchor cloak to bottom
+        responsiveScale = Math.min(scaleY, Math.max(scaleX * 1.95, scaleY * 0.64));
+        responsiveY = -visibleHeight * 0.5 + (subjectHeight * responsiveScale) * 0.5 - 0.04;
+      } else {
+        // Desktop/landscape: fit edge-to-edge with minimal 1.5% buffer
+        responsiveScale = Math.max(scaleX, scaleY) * 1.015;
+        responsiveY = 0.0;
+      }
     };
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -630,7 +637,7 @@ export default function HeroCursorReveal({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-screen overflow-hidden ${className}`}
+      className={`relative w-full h-full overflow-hidden ${className}`}
       style={{ backgroundColor: showBackdrop ? backgroundColor : "transparent" }}
     >
       <canvas ref={canvasRef} className="block w-full h-full pointer-events-none" aria-hidden="true" />
