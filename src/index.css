@@ -104,23 +104,23 @@ body {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-inline: clamp(0.5rem, 2vw, 2rem);
-  padding-top: clamp(2.5rem, 8vh, 5.5rem);
+  padding-inline: 0.5rem;
+  padding-top: clamp(1.5rem, 5vh, 3.75rem);
   pointer-events: none;
   overflow: hidden;
 }
 
 .hero-behind-title {
   font-family: 'Doom2016Text', 'Anton', Impact, sans-serif;
-  font-size: clamp(4rem, 15.5vw, 16rem);
+  font-size: clamp(5.2rem, 20vw, 21.5rem);
   font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: 0.03em;
+  line-height: 0.88;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: center;
   white-space: nowrap;
   color: #ffffff;
-  transform: scaleY(1.2);
+  transform: scale(1.32, 1.82);
   transform-origin: center top;
   user-select: none;
 }

@@ -6,8 +6,8 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { CtaSection } from './components/CtaSection';
 
 // Update with your friend's first and last name
-const FRIEND_FIRST_NAME = 'Arjun';
-const FRIEND_LAST_NAME = 'Mehta';
+const FRIEND_FIRST_NAME = 'Kushal';
+const FRIEND_LAST_NAME = 'Sahu';
 
 export function App() {
   return (

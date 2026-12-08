@@ -13,7 +13,7 @@ export interface CtaSectionProps {
 
 export function CtaSection({
   name,
-  email = 'hello@arjunmehta.dev',
+  email = 'hello@kushalsahu.dev',
 }: CtaSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const zoomImgRef = useRef<HTMLImageElement | null>(null);
