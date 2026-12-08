@@ -1,0 +1,1610 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Doom2016Text';
+  src: url('/Doom2016Text-GOlBq.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --doom-black: #000000;
+  --doom-cloak: #152416;
+  --doom-emerald: #1d761c;
+  --doom-emerald-glow: #2ea043;
+  --doom-gunmetal: #585855;
+  --doom-silver: #dbd8cc;
+  --doom-silver-muted: #9c9a90;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+html,
+body {
+  background-color: var(--doom-black);
+  color: var(--doom-silver);
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.hero-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  padding-inline: clamp(2rem, 6.5vw, 7rem);
+  padding-top: clamp(4.5rem, 14vh, 10rem);
+  padding-bottom: clamp(2rem, 5vh, 4rem);
+  background-color: var(--doom-black);
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(120px, 18vh, 180px);
+  z-index: 7;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.75) 72%,
+    #000000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.75) 72%,
+    #000000 100%
+  );
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(200px, 28vh, 290px);
+  z-index: 8;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.22) 28%,
+    rgba(0, 0, 0, 0.62) 60%,
+    rgba(0, 0, 0, 0.92) 85%,
+    #000000 100%
+  );
+}
+
+.hero-behind-name {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-inline: clamp(0.5rem, 2vw, 2rem);
+  padding-top: clamp(2.5rem, 8vh, 5.5rem);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-behind-title {
+  font-family: 'Doom2016Text', 'Anton', Impact, sans-serif;
+  font-size: clamp(4rem, 15.5vw, 16rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: #ffffff;
+  transform: scaleY(1.2);
+  transform-origin: center top;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .hero-behind-title {
+    white-space: normal;
+    font-size: clamp(3.1rem, 16vw, 4.75rem);
+    line-height: 0.95;
+  }
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  z-index: 2;
+  cursor: crosshair;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero-backdrop {
+    cursor: default;
+  }
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 6, 6, 0.82) 0%,
+    rgba(21, 36, 22, 0.42) 34%,
+    rgba(5, 6, 6, 0.08) 62%,
+    rgba(5, 6, 6, 0) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+  max-width: 38rem;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+  font-weight: 600;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background-color: var(--doom-emerald);
+}
+
+.hero-name {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(3.25rem, 6.6vw, 6rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.hero-name span {
+  display: block;
+}
+
+.hero-cta {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-top: 0.75rem;
+  padding: 1.05rem 2.35rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--doom-silver);
+  background: #0d160e;
+  border: 1px solid #1d761c;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    color 0.28s ease;
+  cursor: pointer;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  background: #152416;
+  border-color: var(--doom-emerald-glow);
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid var(--doom-emerald-glow);
+  outline-offset: 4px;
+}
+
+.hero-cta-arrow {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cta:hover .hero-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Right-Side Doctor Doom Visual Elements (Text-Free) */
+.doom-accents {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.doom-mask-emblem {
+  position: absolute;
+  top: clamp(2rem, 6vh, 4.5rem);
+  right: clamp(2rem, 5.5vw, 5.5rem);
+  width: clamp(115px, 12vw, 165px);
+  height: clamp(115px, 12vw, 165px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doom-rune-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: doom-slow-spin 42s linear infinite;
+}
+
+.doom-mask-center-svg {
+  position: relative;
+  width: 46%;
+  height: auto;
+}
+
+@keyframes doom-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.doom-anime-wrap {
+  position: absolute;
+  bottom: clamp(1.25rem, 4vh, 3rem);
+  right: clamp(1.75rem, 5vw, 5rem);
+  width: clamp(135px, 15vw, 220px);
+  pointer-events: none;
+}
+
+.doom-anime-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  animation: doom-float 5.5s ease-in-out infinite;
+}
+
+@keyframes doom-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-rune-svg,
+  .doom-anime-img {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .doom-mask-emblem {
+    width: 86px;
+    height: 86px;
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .doom-anime-wrap {
+    width: 110px;
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+}
+
+/* Below-Hero Dual Doomsday Infinite Ribbons */
+.doom-ribbon-section {
+  position: relative;
+  width: 100%;
+  min-height: clamp(16rem, 30vh, 22rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: clamp(4rem, 9vh, 6.5rem);
+  background-color: var(--doom-black);
+}
+
+.doom-ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.doom-ribbon-text {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-ribbon-text--accent {
+  color: var(--doom-emerald-glow);
+}
+
+.doom-ribbon-char {
+  width: 2.6rem;
+  height: 2.6rem;
+  object-fit: contain;
+}
+
+/* About Section (Matte Doomsday Theme — No Shine, No Glass, No Shadows) */
+.doom-about-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--doom-black);
+  padding-inline: clamp(2rem, 6.5vw, 7rem);
+  padding-top: clamp(2rem, 5vh, 4rem);
+  padding-bottom: clamp(5rem, 12vh, 8.5rem);
+  overflow: hidden;
+}
+
+.doom-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 78rem;
+  margin-inline: auto;
+  margin-bottom: clamp(3.5rem, 8vh, 5.5rem);
+}
+
+.doom-divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(88, 88, 85, 0.45);
+}
+
+.doom-divider-emblem {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.doom-about-seal {
+  position: absolute;
+  top: 5rem;
+  right: -4rem;
+  width: clamp(200px, 24vw, 310px);
+  height: clamp(200px, 24vw, 310px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.doom-about-shell {
+  position: relative;
+  z-index: 5;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.doom-about-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.doom-about-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.doom-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.95rem;
+  background-color: #09100a;
+  border: 1px solid var(--doom-emerald);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--doom-emerald-glow);
+}
+
+.doom-status-code {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--doom-silver-muted);
+}
+
+.doom-about-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: clamp(2.5rem, 5.5vw, 4.75rem);
+}
+
+@media (min-width: 920px) {
+  .doom-about-bento {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.doom-about-media {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  justify-self: center;
+}
+
+.doom-portrait-frame {
+  position: relative;
+  width: 100%;
+  background-color: #070b08;
+  border: 1px solid var(--doom-gunmetal);
+  padding: 0.85rem;
+}
+
+.doom-portrait-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(29, 118, 28, 0.65);
+  background-color: #040604;
+}
+
+.doom-portrait-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.doom-portrait-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  will-change: transform;
+}
+
+.doom-portrait-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  padding-inline: 0.25rem;
+}
+
+.doom-portrait-name {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-portrait-role {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+}
+
+/* Industrial Armor Corner Rivets */
+.doom-rivet {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: var(--doom-gunmetal);
+  border: 1px solid var(--doom-silver-muted);
+  z-index: 3;
+}
+
+.doom-rivet--tl {
+  top: 5px;
+  left: 5px;
+}
+
+.doom-rivet--tr {
+  top: 5px;
+  right: 5px;
+}
+
+.doom-rivet--bl {
+  bottom: 5px;
+  left: 5px;
+}
+
+.doom-rivet--br {
+  bottom: 5px;
+  right: 5px;
+}
+
+.doom-about-sumie {
+  position: absolute;
+  right: -2.25rem;
+  bottom: 1.75rem;
+  width: clamp(115px, 12vw, 165px);
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.doom-about-editorial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  align-self: center;
+  gap: 2rem;
+  max-width: 46rem;
+}
+
+.doom-about-editorial-p {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.38rem, 2.35vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--doom-silver);
+  text-align: left;
+}
+
+.doom-reveal-word {
+  display: inline-block;
+  will-change: opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-reveal-word {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+.doom-about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-about-eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background-color: var(--doom-emerald);
+}
+
+.doom-about-heading {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-about-heading span {
+  display: block;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-about-lead {
+  font-size: clamp(1.08rem, 1.35vw, 1.24rem);
+  line-height: 1.65;
+  color: var(--doom-silver);
+  font-weight: 500;
+  max-width: 40rem;
+}
+
+.doom-about-bio {
+  font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+  line-height: 1.75;
+  color: var(--doom-silver-muted);
+  max-width: 40rem;
+}
+
+.doom-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .doom-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doom-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  background-color: #070b08;
+  border: 1px solid rgba(88, 88, 85, 0.5);
+}
+
+.doom-stat-code {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-stat-value {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  color: var(--doom-silver);
+  line-height: 1.1;
+}
+
+.doom-stat-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--doom-silver-muted);
+}
+
+.doom-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.doom-pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.35rem;
+  background-color: #080d09;
+  border: 1px solid rgba(29, 118, 28, 0.5);
+}
+
+.doom-pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.doom-pillar-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-pillar-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--doom-silver-muted);
+}
+
+.doom-about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  padding: 0.85rem 1.65rem;
+  background-color: #0d160e;
+  border: 1px solid var(--doom-emerald);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--doom-silver);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.doom-about-cta:hover {
+  background-color: var(--doom-cloak);
+  border-color: var(--doom-emerald-glow);
+  color: #ffffff;
+}
+
+.doom-discipline-clasp {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--doom-emerald-glow);
+  background-color: var(--doom-cloak);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .doom-about-sumie {
+    right: -0.5rem;
+    bottom: 2rem;
+    width: 76px;
+  }
+}
+
+/* Skills Section (Matte Doomsday Console + GSAP Parallax — No Shine, No Glass, No Shadows) */
+.doom-skills-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--doom-black);
+  padding-inline: clamp(2rem, 6.5vw, 7rem);
+  padding-top: clamp(1rem, 3vh, 2rem);
+  padding-bottom: clamp(6rem, 14vh, 10rem);
+  overflow: hidden;
+}
+
+.doom-skills-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(to right, rgba(29, 118, 28, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 118, 28, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 18%,
+    #000000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 18%,
+    #000000 82%,
+    transparent 100%
+  );
+}
+
+.doom-parallax-rune {
+  position: absolute;
+  top: 4rem;
+  left: -3rem;
+  width: clamp(180px, 22vw, 280px);
+  height: clamp(180px, 22vw, 280px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.doom-parallax-action {
+  position: absolute;
+  top: 6rem;
+  right: clamp(1rem, 4vw, 4rem);
+  width: clamp(95px, 11vw, 155px);
+  height: auto;
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.doom-parallax-chibi {
+  position: absolute;
+  bottom: 2rem;
+  left: clamp(1rem, 3vw, 3.5rem);
+  width: clamp(78px, 8vw, 112px);
+  height: auto;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.doom-skills-container {
+  position: relative;
+  z-index: 5;
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.doom-skills-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.doom-skills-lead {
+  max-width: 24rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--doom-silver-muted);
+}
+
+.doom-console {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+@media (min-width: 920px) {
+  .doom-console {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+}
+
+.doom-console-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.doom-console-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 1.35rem 1.5rem;
+  text-align: left;
+  background-color: #070b08;
+  border: 1px solid rgba(88, 88, 85, 0.5);
+  color: var(--doom-silver);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.doom-console-tab:hover {
+  border-color: rgba(29, 118, 28, 0.8);
+  background-color: #0b110c;
+}
+
+.doom-console-tab--active {
+  background-color: #0d150f;
+  border-color: var(--doom-emerald);
+}
+
+.doom-console-tab-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--doom-emerald-glow);
+}
+
+.doom-console-tab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1rem;
+}
+
+.doom-console-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.doom-console-tab-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-console-tab-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--doom-silver-muted);
+}
+
+.doom-skill-code {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-console-panel {
+  position: relative;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background-color: #070b08;
+  border: 1px solid rgba(88, 88, 85, 0.55);
+}
+
+.doom-console-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.doom-panel-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(88, 88, 85, 0.38);
+}
+
+.doom-panel-title {
+  margin-top: 0.35rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-panel-desc {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--doom-silver-muted);
+  max-width: 40rem;
+}
+
+.doom-meter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.doom-meter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background-color: #0b110c;
+  border: 1px solid rgba(88, 88, 85, 0.45);
+}
+
+.doom-meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.doom-meter-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--doom-silver);
+}
+
+.doom-meter-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-meter-segments {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+}
+
+.doom-meter-seg {
+  height: 5px;
+  background-color: #161d17;
+  border: 1px solid rgba(88, 88, 85, 0.35);
+}
+
+.doom-meter-seg--filled {
+  background-color: var(--doom-emerald);
+  border-color: var(--doom-emerald-glow);
+}
+
+@media (max-width: 768px) {
+  .doom-parallax-action {
+    width: 78px;
+    top: 3.5rem;
+    right: 0.75rem;
+    opacity: 0.45;
+  }
+
+  .doom-parallax-chibi {
+    width: 64px;
+    bottom: 1rem;
+    left: 0.75rem;
+    opacity: 0.5;
+  }
+}
+
+/* My Projects Section — Editorial 2x2 Grid (2 cards per row, 4 cards total) */
+.doom-projects-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--doom-black);
+  padding-inline: clamp(2rem, 6.5vw, 7rem);
+  padding-block: clamp(4.5rem, 10vh, 7.5rem);
+  overflow-x: clip;
+}
+
+.doom-projects-shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 4.5vh, 3.5rem);
+}
+
+.doom-projects-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .doom-projects-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.doom-projects-heading {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.75rem, 5.8vw, 4.9rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-projects-heading span {
+  display: block;
+}
+
+.doom-projects-quote {
+  max-width: 24rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(88, 88, 85, 0.75);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--doom-silver-muted);
+}
+
+.doom-projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .doom-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.doom-project-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #070b08;
+  border: 1px solid rgba(88, 88, 85, 0.42);
+  text-decoration: none;
+  transition: border-color 0.3s ease;
+}
+
+.doom-project-card:hover,
+.doom-project-card:focus-visible {
+  border-color: var(--doom-emerald-glow);
+  outline: none;
+}
+
+.doom-project-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-project-card:hover .doom-project-img {
+  transform: scale(1.03);
+}
+
+.doom-project-arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--doom-silver);
+  color: #050606;
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-project-card:hover .doom-project-arrow,
+.doom-project-card:focus-visible .doom-project-arrow {
+  background-color: var(--doom-emerald-glow);
+  color: #050606;
+  transform: translate(2px, -2px);
+}
+
+.doom-project-overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 2.5rem 1.25rem 1.1rem;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-project-card:hover .doom-project-overlay,
+.doom-project-card:focus-visible .doom-project-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .doom-project-overlay {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.doom-project-meta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-project-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+/* CTA Section with Zoom Anime Doctor Doom Visual */
+.doom-cta-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--doom-black);
+  padding-inline: clamp(2rem, 6.5vw, 7rem);
+  padding-top: clamp(2rem, 5vh, 4rem);
+  padding-bottom: clamp(2.5rem, 5vh, 4rem);
+  overflow: hidden;
+}
+
+.doom-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .doom-cta-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.doom-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.doom-cta-heading {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--doom-silver);
+}
+
+.doom-cta-heading span {
+  display: block;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-cta-desc {
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--doom-silver-muted);
+  max-width: 34rem;
+}
+
+.doom-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.doom-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--doom-emerald);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.doom-cta-btn--primary {
+  background-color: var(--doom-emerald);
+  border-color: var(--doom-emerald-glow);
+  color: #ffffff;
+}
+
+.doom-cta-btn--primary:hover {
+  background-color: var(--doom-cloak);
+  border-color: var(--doom-emerald-glow);
+  transform: translateY(-2px);
+}
+
+.doom-cta-btn--ghost {
+  background-color: #080c09;
+  border-color: rgba(88, 88, 85, 0.6);
+  color: var(--doom-silver-muted);
+}
+
+.doom-cta-btn--ghost:hover {
+  background-color: #0d150f;
+  border-color: var(--doom-silver);
+  color: var(--doom-silver);
+  transform: translateY(-2px);
+}
+
+.doom-cta-visual {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  background-color: #070b08;
+  border: 1px solid rgba(88, 88, 85, 0.55);
+  padding: 0.85rem;
+}
+
+.doom-cta-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #040705;
+  border: 1px solid rgba(29, 118, 28, 0.55);
+}
+
+.doom-cta-anime-img {
+  display: block;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  will-change: transform;
+}
+
+.doom-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 78rem;
+  margin-inline: auto;
+  margin-top: clamp(4rem, 9vh, 6.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(88, 88, 85, 0.35);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--doom-silver-muted);
+}
+
+/* What I Do / Skills Section (Doom Theme + GSAP ScrollTrigger Parallax) */
+.doom-whatido-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--doom-black);
+}
+
+.doom-whatido-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(2rem, 6.5vw, 7rem);
+  padding-block: clamp(3rem, 7vh, 5rem);
+}
+
+.doom-whatido-rune {
+  position: absolute;
+  top: 2rem;
+  right: -3rem;
+  width: clamp(190px, 22vw, 280px);
+  height: clamp(190px, 22vw, 280px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.doom-whatido-grid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .doom-whatido-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.doom-whatido-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 3vh, 2.25rem);
+}
+
+.doom-whatido-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.doom-whatido-logo {
+  width: 30px;
+  height: 35px;
+  flex-shrink: 0;
+}
+
+.doom-whatido-eyebrow {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--doom-emerald-glow);
+}
+
+.doom-whatido-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.8vh, 1.15rem);
+  list-style: none;
+  width: 100%;
+}
+
+.doom-whatido-item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0;
+  text-align: left;
+  cursor: pointer;
+  color: #3a3f3b;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.doom-whatido-item:hover {
+  color: #6b736d;
+}
+
+.doom-whatido-item--active,
+.doom-whatido-item--active:hover {
+  color: var(--doom-silver);
+}
+
+.doom-whatido-num {
+  padding-top: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.doom-whatido-item--active .doom-whatido-num {
+  color: var(--doom-emerald-glow);
+}
+
+.doom-whatido-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.doom-whatido-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  max-width: 34rem;
+  justify-self: center;
+  width: 100%;
+}
+
+.doom-whatido-frame {
+  position: relative;
+  width: 100%;
+  background-color: #070b08;
+  border: 1px solid rgba(88, 88, 85, 0.55);
+  padding: 0.65rem;
+}
+
+.doom-whatido-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #040705;
+  border: 1px solid rgba(29, 118, 28, 0.5);
+}
+
+.doom-whatido-media-ring {
+  position: absolute;
+  width: 84%;
+  height: 84%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.doom-whatido-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 94%;
+  height: 94%;
+  object-fit: contain;
+}
+
+.doom-whatido-desc {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  line-height: 1.7;
+  color: var(--doom-silver-muted);
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .doom-whatido-stage {
+    min-height: auto;
+    padding-block: 4rem;
+  }
+}
