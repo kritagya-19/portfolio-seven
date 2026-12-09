@@ -23,7 +23,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     year: '2026',
     category: 'UI/UX & Design System',
     name: 'Latveria OS — Design System',
-    image: '/project/japan.jpg',
+    image: 'https://i.pinimg.com/736x/c1/67/70/c1677074d5f6106ed05834f9f7ee219b.jpg',
     url: 'https://www.instagram.com/boostandelevate_/',
   },
   {
@@ -32,7 +32,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     year: '2026',
     category: 'Interactive Motion',
     name: 'Chrono Interactive Showcase',
-    image: '/project/pulse-studio.png',
+    image: 'https://i.pinimg.com/1200x/0a/ba/5e/0aba5e2c9262278edda931471170081b.jpg',
     url: 'https://www.instagram.com/boostandelevate_/',
   },
   {
@@ -41,7 +41,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     year: '2025',
     category: 'Frontend Engineering',
     name: 'Vanguard Telemetry Console',
-    image: '/project/download.jpg',
+    image: 'https://i.pinimg.com/1200x/62/55/46/62554617c86e5339ab798f189b6364b8.jpg',
     url: 'https://www.instagram.com/boostandelevate_/',
   },
   {
