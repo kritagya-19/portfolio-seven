@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +51,6 @@ export function SkillsSection() {
   const prefersReducedMotion = useReducedMotion();
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeSkill = SKILLS[activeIndex] ?? SKILLS[0];
   const pinTriggerRef = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
@@ -247,34 +246,42 @@ export function SkillsSection() {
                   />
                 </svg>
 
-                <AnimatePresence initial={false}>
-                  <motion.img
-                    key={activeSkill.num}
-                    src={activeSkill.image}
-                    alt={`${activeSkill.title} — Doctor Doom anime visual`}
-                    className="doom-whatido-img"
-                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, position: 'absolute' }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    draggable={false}
-                  />
-                </AnimatePresence>
+                {SKILLS.map((skill, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <img
+                      key={skill.num}
+                      src={skill.image}
+                      alt={`${skill.title} — Doctor Doom anime visual`}
+                      className={`doom-whatido-img ${
+                        isActive ? 'doom-whatido-img--active' : ''
+                      }`}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      aria-hidden={!isActive}
+                    />
+                  );
+                })}
               </div>
             </div>
 
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.p
-                key={activeSkill.num}
-                className="doom-whatido-desc"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {activeSkill.description}
-              </motion.p>
-            </AnimatePresence>
+            <div className="doom-whatido-desc-stack">
+              {SKILLS.map((skill, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <p
+                    key={skill.num}
+                    className={`doom-whatido-desc ${
+                      isActive ? 'doom-whatido-desc--active' : ''
+                    }`}
+                    aria-hidden={!isActive}
+                  >
+                    {skill.description}
+                  </p>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

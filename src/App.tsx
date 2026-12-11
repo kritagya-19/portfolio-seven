@@ -14,6 +14,8 @@ export function App() {
   return (
     <main>
       <section className="hero-section" aria-label="Portfolio Hero">
+        <div className="hero-doom-light" aria-hidden="true" />
+
         <div className="hero-behind-name" aria-hidden="true">
           <h1 className="hero-behind-title">
             {FRIEND_FIRST_NAME} {FRIEND_LAST_NAME}
@@ -94,11 +96,11 @@ export function App() {
         </InfiniteRibbon>
       </section>
 
-      <AboutSection name={`${FRIEND_FIRST_NAME} ${FRIEND_LAST_NAME}`} />
+      <ProjectsSection />
 
       <SkillsSection />
 
-      <ProjectsSection />
+      <AboutSection name={`${FRIEND_FIRST_NAME} ${FRIEND_LAST_NAME}`} />
 
       <CtaSection />
 

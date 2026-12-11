@@ -97,6 +97,26 @@ body {
   );
 }
 
+.hero-doom-light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 84% 66% at 50% 40%,
+      rgba(46, 160, 67, 0.42) 0%,
+      rgba(29, 118, 28, 0.32) 38%,
+      rgba(21, 36, 22, 0.16) 64%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 88% 42% at 50% 16%,
+      rgba(46, 160, 67, 0.2) 0%,
+      transparent 72%
+    );
+}
+
 .hero-behind-name {
   position: absolute;
   inset: 0;
@@ -404,6 +424,18 @@ body {
   position: relative;
   width: 100%;
   background-color: var(--doom-black);
+  background-image:
+    radial-gradient(
+      ellipse 60% 55% at 24% 52%,
+      rgba(46, 160, 67, 0.2) 0%,
+      rgba(21, 56, 26, 0.16) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 52% 45% at 80% 35%,
+      rgba(29, 118, 28, 0.12) 0%,
+      transparent 70%
+    );
   padding-inline: clamp(2rem, 6.5vw, 7rem);
   padding-top: clamp(2rem, 5vh, 4rem);
   padding-bottom: clamp(5rem, 12vh, 8.5rem);
@@ -1116,6 +1148,18 @@ body {
   position: relative;
   width: 100%;
   background-color: var(--doom-black);
+  background-image:
+    radial-gradient(
+      ellipse 68% 52% at 50% 24%,
+      rgba(46, 160, 67, 0.18) 0%,
+      rgba(21, 56, 26, 0.14) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 50% 78%,
+      rgba(29, 118, 28, 0.12) 0%,
+      transparent 72%
+    );
   padding-inline: clamp(2rem, 6.5vw, 7rem);
   padding-block: clamp(4.5rem, 10vh, 7.5rem);
   overflow-x: clip;
@@ -1294,6 +1338,18 @@ body {
   position: relative;
   width: 100%;
   background-color: var(--doom-black);
+  background-image:
+    radial-gradient(
+      ellipse 54% 60% at 72% 52%,
+      rgba(46, 160, 67, 0.22) 0%,
+      rgba(21, 56, 26, 0.16) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 45% at 22% 45%,
+      rgba(29, 118, 28, 0.11) 0%,
+      transparent 70%
+    );
   padding-inline: clamp(2rem, 6.5vw, 7rem);
   padding-top: clamp(2rem, 5vh, 4rem);
   padding-bottom: clamp(2.5rem, 5vh, 4rem);
@@ -1426,6 +1482,12 @@ body {
   position: relative;
   width: 100%;
   background-color: var(--doom-black);
+  background-image: radial-gradient(
+    ellipse 65% 70% at 50% 85%,
+    rgba(46, 160, 67, 0.16) 0%,
+    rgba(21, 56, 26, 0.12) 45%,
+    transparent 76%
+  );
   border-top: 1px solid rgba(88, 88, 85, 0.28);
   padding-inline: clamp(2rem, 6.5vw, 7rem);
   padding-top: clamp(2.5rem, 5vh, 3.5rem);
@@ -1583,7 +1645,19 @@ body {
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
-  overflow-x: clip;
+  background-color: var(--doom-black);
+  background-image:
+    radial-gradient(
+      ellipse 56% 58% at 72% 50%,
+      rgba(46, 160, 67, 0.22) 0%,
+      rgba(21, 56, 26, 0.16) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 48% 48% at 24% 48%,
+      rgba(29, 118, 28, 0.12) 0%,
+      transparent 70%
+    );
   display: flex;
   align-items: center;
   padding-inline: clamp(2rem, 6.5vw, 7rem);
@@ -1593,7 +1667,7 @@ body {
 .doom-whatido-rune {
   position: absolute;
   top: 2rem;
-  right: -3rem;
+  right: 0;
   width: clamp(190px, 22vw, 280px);
   height: clamp(190px, 22vw, 280px);
   pointer-events: none;
@@ -1736,19 +1810,50 @@ body {
 }
 
 .doom-whatido-img {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  margin: auto;
   z-index: 1;
   display: block;
-  width: 94%;
-  height: 94%;
+  width: 92%;
+  height: 92%;
   object-fit: contain;
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-whatido-img--active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.doom-whatido-desc-stack {
+  display: grid;
+  width: 100%;
 }
 
 .doom-whatido-desc {
+  grid-area: 1 / 1;
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(1rem, 1.25vw, 1.18rem);
   line-height: 1.7;
   color: var(--doom-silver-muted);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.24s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-whatido-desc--active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
